@@ -68,6 +68,9 @@ namespace LitescreenCore.Config
     {
         [JsonPropertyName("apiBaseUrl")]
         public string ApiBaseUrl { get; set; } = null!;
+
+        [JsonPropertyName("apiKey")]
+        public string? ApiKey { get; set; } = null!;
     }
 
     public class Console
@@ -80,5 +83,8 @@ namespace LitescreenCore.Config
     {
         [JsonPropertyName("apiBaseUrl")]
         public string ApiBaseUrl { get; set; } = null!;
+
+        [JsonPropertyName("apiKey")]
+        public string? ApiKey { get; set; } = null!;
     }
 }
