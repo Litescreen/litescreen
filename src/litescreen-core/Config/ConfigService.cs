@@ -79,12 +79,28 @@ namespace LitescreenCore.Config
             return profile;
         }
 
-        public bool ValidateCliConfig() => true;
+        public static CliConfig ValidateCliConfig(LitescreenConfigProfile configProfile)
+        {
+            // TODO Add validation.
+            return configProfile.Cli ?? throw new InvalidOperationException("CLI config is null.");
+        }
 
-        public bool ValidateApiConfig() => true;
+        public static ApiConfig ValidateApiConfig(LitescreenConfigProfile configProfile)
+        {
+            // TODO Add validation.
+            return configProfile.Api ?? throw new InvalidOperationException("API config is null.");
+        }
 
-        public bool ValidateConsoleConfig() => true;
+        public static ConsoleConfig ValidateConsoleConfig(LitescreenConfigProfile configProfile)
+        {
+            // TODO Add validation.
+            return configProfile.Console ?? throw new InvalidOperationException("Console config is null.");
+        }
 
-        public bool ValidateDesktopConfig() => true;
+        public static DesktopConfig ValidateDesktopConfig(LitescreenConfigProfile configProfile)
+        {
+            // TODO Add validation.
+            return configProfile.Desktop ?? throw new InvalidOperationException("Desktop config is null.");
+        }
     }
 }
