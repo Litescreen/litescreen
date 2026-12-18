@@ -1,5 +1,5 @@
 using LitescreenApi;
-using LitescreenApi.Config;
+using LitescreenCore.Config;
 using LitescreenCore.DependencyInjection;
 using Microsoft.OpenApi;
 using Spectre.Console;
@@ -77,7 +77,7 @@ builder.Services.AddCors(options =>
         });
 });
 
-builder.Services.AddLitescreenConfigActiveProfile();
+builder.Services.AddLitescreenApiConfig();
 
 var app = builder.Build();
 
