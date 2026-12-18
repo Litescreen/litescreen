@@ -1,4 +1,5 @@
 using LitescreenConsoleHost;
+using LitescreenCore.Config;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.OpenApi;
 using Spectre.Console;
@@ -74,6 +75,8 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     // Add KnownProxies / KnownNetworks here if your
     // reverse proxy isn't covered by the default loopback trust.
 });
+
+builder.Services.AddLitescreenConsoleConfig();
 
 var app = builder.Build();
 
