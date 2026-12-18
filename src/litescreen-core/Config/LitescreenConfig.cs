@@ -15,25 +15,25 @@ namespace LitescreenCore.Config
     public class LitescreenConfigProfile
     {
         [JsonPropertyName("cli")]
-        public Cli? Cli { get; set; }
+        public CliConfig? Cli { get; set; }
 
         [JsonPropertyName("api")]
-        public Api? Api { get; set; }
+        public ApiConfig? Api { get; set; }
 
         [JsonPropertyName("console")]
-        public Console? Console { get; set; }
+        public ConsoleConfig? Console { get; set; }
 
         [JsonPropertyName("desktop")]
-        public Desktop? Desktop { get; set; }
+        public DesktopConfig? Desktop { get; set; }
     }
 
-    public class Api
+    public class ApiConfig
     {
         [JsonPropertyName("r2")]
         public R2 R2 { get; set; } = null!;
 
         [JsonPropertyName("database")]
-        public Database Database { get; set; } = null!;
+        public DatabaseConfig Database { get; set; } = null!;
 
     }
 
@@ -55,7 +55,7 @@ namespace LitescreenCore.Config
         public int DefaultPresignedUrlExpirationMinutes { get; set; }
     }
 
-    public class Database
+    public class DatabaseConfig 
     {
         [JsonPropertyName("provider")]
         public string Provider { get; set; } = null!;
@@ -64,7 +64,7 @@ namespace LitescreenCore.Config
         public string ConnectionString { get; set; } = null!;
     }
 
-    public class Cli
+    public class CliConfig
     {
         [JsonPropertyName("apiBaseUrl")]
         public string ApiBaseUrl { get; set; } = null!;
@@ -73,13 +73,13 @@ namespace LitescreenCore.Config
         public string? ApiKey { get; set; } = null!;
     }
 
-    public class Console
+    public class ConsoleConfig
     {
         [JsonPropertyName("apiBaseUrl")]
         public string ApiBaseUrl { get; set; } = null!;
     }
 
-    public class Desktop
+    public class DesktopConfig
     {
         [JsonPropertyName("apiBaseUrl")]
         public string ApiBaseUrl { get; set; } = null!;
