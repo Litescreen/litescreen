@@ -55,5 +55,36 @@ namespace LitescreenCore.Config
                 "Could not find a config file in either the application directory or the AppData directory. Please initialize a config file."
                 );
         }
+
+        public static LitescreenConfig ReadConfig()
+        {
+            var configPath = GetConfigPath();
+            var configJson = File.ReadAllText(configPath);
+
+            return JsonSerializer.Deserialize<LitescreenConfig>(configJson)
+                ?? throw new InvalidOperationException("Could not read config file.");
+        }
+
+        public static LitescreenConfigProfile GetActiveProfileConfig()
+        {
+            var config = ReadConfig();
+
+            if (!config.Profiles.TryGetValue(config.ActiveProfile, out var profile)
+                || profile is null)
+            {
+                throw new InvalidOperationException(
+                    $"Active profile '{config.ActiveProfile}' does not exist or has no values.");
+            }
+
+            return profile;
+        }
+
+        public bool ValidateCliConfig() => true;
+
+        public bool ValidateApiConfig() => true;
+
+        public bool ValidateConsoleConfig() => true;
+
+        public bool ValidateDesktopConfig() => true;
     }
 }
